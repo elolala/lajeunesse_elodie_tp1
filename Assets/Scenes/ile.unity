@@ -20451,6 +20451,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1617712386}
   - component: {fileID: 1617712385}
+  - component: {fileID: 1617712387}
   m_Layer: 0
   m_Name: Cutscene
   m_TagString: Untagged
@@ -20519,6 +20520,27 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1617712387
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1617712384}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3076cbbfbeaed048b82ef8e6c1bf4b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CutsceneSkip
+  director: {fileID: 0}
+  skipKey: 2
+  minDelay: 0.5
+  nextSceneName: 
+  hideOnSkip:
+  - {fileID: 992294841}
+  - {fileID: 1142532106}
+  - {fileID: 139360744}
+  - {fileID: 1219269399}
 --- !u!1001 &1620689386
 PrefabInstance:
   m_ObjectHideFlags: 0
