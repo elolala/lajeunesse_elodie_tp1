@@ -139236,7 +139236,7 @@ MonoBehaviour:
     Enabled: 0
     DefaultMode: 2
   DefaultBlend:
-    Style: 1
+    Style: 0
     Time: 2
     CustomCurve:
       serializedVersion: 2
@@ -164886,11 +164886,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CutsceneSkipper
   director: {fileID: 969742910}
   skipKey: 2
-  startDelay: 0.5
-  skipUntilTime: -1
-  fadeOverlay: {fileID: 0}
-  fadeOutDuration: 0.5
-  logSkip: 1
+  minDelay: 0.5
+  nextSceneName: 
+  hideOnSkip:
+  - {fileID: 2103768188}
+  - {fileID: 1345178624}
+  - {fileID: 894398458}
+  - {fileID: 969742908}
 --- !u!4 &1346732664
 Transform:
   m_ObjectHideFlags: 0
