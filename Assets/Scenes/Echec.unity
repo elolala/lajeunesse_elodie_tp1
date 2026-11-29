@@ -2919,7 +2919,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1411764452
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2961,7 +2961,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: 21300000, guid: 8d90475372f1ae942828539d291f0d5f, type: 3}
-  m_Type: 1
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -3769,8 +3769,15 @@ MonoBehaviour:
   settleDuration: 0.1
   shakeDuration: 0.25
   shakeStrength: 18
-  showRestartAfter: 1
+  shakeCamera: {fileID: 403104154}
+  cameraShakeStrength: 0.25
+  cameraShakeRotation: 2
+  shakeCanvas: {fileID: 0}
   restartButton: {fileID: 1411764451}
+  buttonDelay: 0.25
+  buttonPopDuration: 0.5
+  buttonStartScale: 0
+  buttonOvershoot: 1.25
 --- !u!1001 &1922140559
 PrefabInstance:
   m_ObjectHideFlags: 0
