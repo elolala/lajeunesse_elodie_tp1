@@ -23150,8 +23150,7 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: 8c0558814eccc994a94376fc21e1e4e3, type: 2}
-    m_RemovedComponents:
-    - {fileID: 5866666021909216657, guid: 2d2718ca31a8cdb4096ecb85c3728437, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -27596,6 +27595,7 @@ GameObject:
   - component: {fileID: 1316484630330154740}
   - component: {fileID: 9125832794246542345}
   - component: {fileID: 9125832794246542346}
+  - component: {fileID: 9125832794246542347}
   m_Layer: 8
   m_Name: PlayerArmature
   m_TagString: Player
@@ -28970,7 +28970,7 @@ Animator:
   m_Controller: {fileID: 9100000, guid: 8c0558814eccc994a94376fc21e1e4e3, type: 2}
   m_CullingMode: 1
   m_UpdateMode: 0
-  m_ApplyRootMotion: 1
+  m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0
@@ -30145,6 +30145,25 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &9125832794246542347
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1316484630330154744}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ef44062b5cd47548b76c25578e32cbf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MonkeyAnimator
+  animator: {fileID: 0}
+  alwaysSwim: 1
+  swimParam: Swim
+  controller: {fileID: 1316484630330154738}
+  walkThreshold: 0.1
+  runThreshold: 10
+  smooth: 10
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
