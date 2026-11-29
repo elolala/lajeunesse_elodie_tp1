@@ -59,7 +59,7 @@ Material:
     - _Enable_UV_Based: 0
     - _EnvironmentReflections: 1
     - _Falloff: 0.8
-    - _Offset: -36.8
+    - _Offset: 0.8
     - _QueueControl: 0
     - _QueueOffset: 0
     - _ReceiveShadows: 1
@@ -67,11 +67,11 @@ Material:
     - _UV_Based_Toggle: 0
     - __dirty: 0
     m_Colors:
-    - _Bottom_Color: {r: 0, g: 0.3907501, b: 0.40392157, a: 1}
+    - _Bottom_Color: {r: 0, g: 0.3267578, b: 0.40392157, a: 1}
     - _ColorBottom: {r: 0, g: 0.44339633, b: 0.5, a: 0}
     - _ColorTop: {r: 0.0048963972, g: 0, b: 0.18867922, a: 0}
     - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
-    - _Top_Color: {r: 0.0048963972, g: 0, b: 0.18867919, a: 0}
+    - _Top_Color: {r: 0.019287892, g: 0.016687429, b: 0.14150941, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &2458614112637289611
