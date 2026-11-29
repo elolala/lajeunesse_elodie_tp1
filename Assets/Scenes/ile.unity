@@ -6812,8 +6812,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelTimer
   timerPanel: {fileID: 1208566370}
   timerText: {fileID: 997441087}
-  duration: 30
-  normalColor: {r: 1, g: 0.95, b: 0.86, a: 1}
+  duration: 50
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
   warningColor: {r: 0.91, g: 0.51, b: 0.42, a: 1}
   warningThreshold: 10
   failScene: Echec
@@ -12741,7 +12741,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 30s
+  m_text: 50s
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 58cd58f47718a0b4c84fed87ed0b3033, type: 2}
   m_sharedMaterial: {fileID: 4424640364170391538, guid: 58cd58f47718a0b4c84fed87ed0b3033, type: 2}
@@ -22900,12 +22900,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbdf1a8a5428aa846ab81acff2798d42, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShovelPickup
-  highlightObject: {fileID: 0}
-  promptUI: {fileID: 1736174271}
   pickupKey: 19
-  onPickedUp:
-    m_PersistentCalls:
-      m_Calls: []
+  promptUI: {fileID: 1736174271}
+  pickupSound: {fileID: 0}
+  shovelAnimator: {fileID: 0}
+  pickupTriggerName: Pickup
 --- !u!1 &1889132711
 GameObject:
   m_ObjectHideFlags: 0
