@@ -2859,6 +2859,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fd1f5ef952406b4aa137d35fb86bb40, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Billboard
+  lockYOnly: 1
+  flipForward: 0
 --- !u!114 &274839780
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5815,6 +5817,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fd1f5ef952406b4aa137d35fb86bb40, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Billboard
+  lockYOnly: 1
+  flipForward: 0
 --- !u!114 &514184769
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9273,6 +9277,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fd1f5ef952406b4aa137d35fb86bb40, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Billboard
+  lockYOnly: 1
+  flipForward: 0
 --- !u!114 &782204815
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9858,6 +9864,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fd1f5ef952406b4aa137d35fb86bb40, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Billboard
+  lockYOnly: 1
+  flipForward: 0
 --- !u!114 &809788896
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11010,6 +11018,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fd1f5ef952406b4aa137d35fb86bb40, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Billboard
+  lockYOnly: 1
+  flipForward: 0
 --- !u!114 &868632128
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12290,6 +12300,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fd1f5ef952406b4aa137d35fb86bb40, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Billboard
+  lockYOnly: 1
+  flipForward: 0
 --- !u!1 &965363145
 GameObject:
   m_ObjectHideFlags: 0
@@ -12500,6 +12512,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fd1f5ef952406b4aa137d35fb86bb40, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Billboard
+  lockYOnly: 1
+  flipForward: 0
 --- !u!114 &985795111
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14739,6 +14753,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fd1f5ef952406b4aa137d35fb86bb40, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Billboard
+  lockYOnly: 1
+  flipForward: 0
 --- !u!114 &1180688687
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15055,6 +15071,81 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f7d31c907a4b4334a854438fe16f7f64, type: 3}
+--- !u!1 &1202948451
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1202948452}
+  - component: {fileID: 1202948454}
+  - component: {fileID: 1202948453}
+  m_Layer: 5
+  m_Name: PearlIcon
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1202948452
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1202948451}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1937962622}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -113, y: -56}
+  m_SizeDelta: {x: 40, y: 40}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1202948453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1202948451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 96220acc679fe634fa84bab2f27afd12, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1202948454
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1202948451}
+  m_CullTransparentMesh: 1
 --- !u!1 &1208566370
 GameObject:
   m_ObjectHideFlags: 0
@@ -15589,6 +15680,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fd1f5ef952406b4aa137d35fb86bb40, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Billboard
+  lockYOnly: 1
+  flipForward: 0
 --- !u!114 &1224147928
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15978,6 +16071,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fd1f5ef952406b4aa137d35fb86bb40, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Billboard
+  lockYOnly: 1
+  flipForward: 0
 --- !u!114 &1254632374
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18548,6 +18643,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fd1f5ef952406b4aa137d35fb86bb40, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Billboard
+  lockYOnly: 1
+  flipForward: 0
 --- !u!1001 &1511007159
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19610,6 +19707,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fd1f5ef952406b4aa137d35fb86bb40, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Billboard
+  lockYOnly: 1
+  flipForward: 0
 --- !u!114 &1579441267
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20535,12 +20634,8 @@ MonoBehaviour:
   director: {fileID: 0}
   skipKey: 2
   minDelay: 0.5
-  nextSceneName: 
-  hideOnSkip:
-  - {fileID: 992294841}
-  - {fileID: 1142532106}
-  - {fileID: 139360744}
-  - {fileID: 1219269399}
+  skipHint: {fileID: 0}
+  hintHideTime: 3
 --- !u!1001 &1620689386
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21702,6 +21797,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fd1f5ef952406b4aa137d35fb86bb40, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Billboard
+  lockYOnly: 1
+  flipForward: 0
 --- !u!1 &1743707435
 GameObject:
   m_ObjectHideFlags: 0
@@ -23635,6 +23732,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fd1f5ef952406b4aa137d35fb86bb40, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Billboard
+  lockYOnly: 1
+  flipForward: 0
 --- !u!114 &1936447554
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23817,6 +23916,7 @@ RectTransform:
   - {fileID: 1965307279}
   - {fileID: 814962879}
   - {fileID: 1208566371}
+  - {fileID: 1202948452}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}

@@ -1,91 +1,86 @@
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.InputSystem;
+using UnityEngine.Playables;
 
-[RequireComponent(typeof(Collider))]
 public class TreasurePickup : MonoBehaviour
 {
-    [Header("Prompt")]
-    [SerializeField] private GameObject promptUI;
-    [SerializeField] private GameObject highlightObject;
+    [Header("Interaction")]
     [SerializeField] private Key pickupKey = Key.E;
+    [SerializeField] private GameObject promptUI;
+    [SerializeField] private AudioClip pickupSound;
 
-    [Header("Événements")]
-    [SerializeField] private UnityEvent onCollected;
+    [Header("Animation")]
+    [SerializeField] private Animator treasureAnimator;
+    [SerializeField] private string pickupTriggerName = "Pickup";
 
-    private readonly System.Collections.Generic.HashSet<Collider>
-        playerColliders = new System.Collections.Generic.HashSet<Collider>();
+    [Header("Cutscene")]
+    [SerializeField] private PlayableDirector cutscene3;
 
-    private bool collected;
+    private bool playerInRange = false;
+    private bool pickedUp = false;
+    private AudioSource audioSource;
 
-    void Awake()
+    void Start()
     {
-        GetComponent<Collider>().isTrigger = true;
-        if (promptUI != null) promptUI.SetActive(false);
-        if (highlightObject != null) highlightObject.SetActive(false);
+        audioSource = GetComponent<AudioSource>();
+
+        if (promptUI != null)
+            promptUI.SetActive(false);
     }
 
-    private bool IsPlayer(Collider other)
+    void Update()
     {
-        Transform current = other.transform;
-        while (current != null)
+        if (pickedUp || !playerInRange)
+            return;
+
+        if (Keyboard.current[pickupKey].wasPressedThisFrame)
         {
-            if (current.CompareTag("Player")) return true;
-            current = current.parent;
+            PickUp();
         }
-        return false;
+    }
+
+    private void PickUp()
+    {
+        pickedUp = true;
+
+        if (PearlCounter.Instance != null)
+            PearlCounter.Instance.AddPearl();
+
+        if (treasureAnimator != null && !string.IsNullOrEmpty(pickupTriggerName))
+            treasureAnimator.SetTrigger(pickupTriggerName);
+
+        if (audioSource != null && pickupSound != null)
+            audioSource.PlayOneShot(pickupSound);
+
+        if (promptUI != null)
+            promptUI.SetActive(false);
+
+        if (cutscene3 != null)
+            cutscene3.Play();
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (collected || !IsPlayer(other)) return;
-        playerColliders.Add(other);
+        if (pickedUp)
+            return;
+
+        if (!other.CompareTag("Player"))
+            return;
+
+        playerInRange = true;
+
+        if (promptUI != null)
+            promptUI.SetActive(true);
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (!playerColliders.Remove(other)) return;
+        if (!other.CompareTag("Player"))
+            return;
 
-        if (playerColliders.Count == 0)
-        {
-            if (promptUI != null) promptUI.SetActive(false);
-            if (highlightObject != null) highlightObject.SetActive(false);
-        }
-    }
+        playerInRange = false;
 
-    private void Update()
-    {
-        if (collected) return;
-
-        playerColliders.RemoveWhere(
-            c => c == null || !c.enabled || !c.gameObject.activeInHierarchy
-        );
-
-        bool near = playerColliders.Count > 0;
-
-        if (promptUI != null && promptUI.activeSelf != near)
-            promptUI.SetActive(near);
-
-        if (highlightObject != null && highlightObject.activeSelf != near)
-            highlightObject.SetActive(near);
-
-        if (!near) return;
-        if (Keyboard.current == null) return;
-
-        if (Keyboard.current[pickupKey].wasPressedThisFrame)
-            Collect();
-    }
-
-    private void Collect()
-    {
-        collected = true;
-
-        if (promptUI != null) promptUI.SetActive(false);
-        if (highlightObject != null) highlightObject.SetActive(false);
-
-        Debug.Log("Trésor récupéré !");
-
-        onCollected.Invoke();
-        gameObject.SetActive(false);
+        if (promptUI != null)
+            promptUI.SetActive(false);
     }
 }
