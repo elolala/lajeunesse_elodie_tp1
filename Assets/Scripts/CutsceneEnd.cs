@@ -16,9 +16,8 @@ public class CutsceneEnd : MonoBehaviour
     [Header("Timeline a desactiver")]
     [SerializeField] private GameObject timelineObject;
 
-    [Header("Joueur")]
-    [SerializeField] private MonoBehaviour playerController;   // ThirdPersonController
-    [SerializeField] private Rigidbody playerRigidbody;        // Rigidbody de PlayerArmature
+    [Header("Joueur a remettre")]
+    [SerializeField] private GameObject playerToShow;   // le meme PlayerArmature
 
     private bool finished = false;
 
@@ -54,20 +53,15 @@ public class CutsceneEnd : MonoBehaviour
         if (timelineObject != null)
             timelineObject.SetActive(false);
 
-        // Le joueur reprend le controle
-        if (playerRigidbody != null)
-            playerRigidbody.linearVelocity = Vector3.zero;
-
-        if (playerController != null)
-            playerController.enabled = true;
-
-        Debug.Log("[CutsceneEnd] Le joueur reprend le controle.");
+        // Le joueur revient
+        if (playerToShow != null)
+        {
+            playerToShow.SetActive(true);
+            Debug.Log("[CutsceneEnd] Joueur reactive.");
+        }
 
         if (string.IsNullOrEmpty(nextSceneName))
-        {
-            Debug.Log("[CutsceneEnd] On reste dans la scene.");
             return;
-        }
 
         SceneManager.LoadScene(nextSceneName);
     }

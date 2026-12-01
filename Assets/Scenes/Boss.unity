@@ -7240,6 +7240,10 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: e21710d8e6f731e449b76b58f32a553b, type: 2}
+    - target: {fileID: 9500000, guid: 6aa649479746c444abf797ceb857e408, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7267,11 +7271,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CrabLookAtPlayer
   player: {fileID: 97789910}
   turnSpeed: 5
-  lookDistance: 40
+  lookDistance: 100
   maxAngle: 90
   rotateOnlyWhenMoving: 1
   freezeY: 1
   moveThreshold: 0.01
+--- !u!4 &515409710 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 400024, guid: 6aa649479746c444abf797ceb857e408, type: 3}
+  m_PrefabInstance: {fileID: 515409706}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &517375847
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12218,8 +12227,11 @@ MonoBehaviour:
   intro: {fileID: 2016966818}
   music: {fileID: 1174542673}
   onlyOnce: 1
-  playerController: {fileID: 97789916}
-  playerRigidbody: {fileID: 97789912}
+  playerToHide: {fileID: 97789909}
+  crabLook: {fileID: 515409708}
+  crabRoot: {fileID: 515409710}
+  crabRotation: {x: 0, y: 180, z: 0}
+  showPlayerBeforeEnd: 2
 --- !u!1001 &1018137478
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18186,6 +18198,7 @@ GameObject:
   - component: {fileID: 1492048138}
   - component: {fileID: 1492048137}
   - component: {fileID: 1492048139}
+  - component: {fileID: 1492048140}
   m_Layer: 0
   m_Name: CM_MonkeyIntro
   m_TagString: Untagged
@@ -18244,7 +18257,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1492048136}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.047496974, y: -0.8186821, z: 0.07206632, w: 0.56772375}
+  m_LocalRotation: {x: 0.04749697, y: -0.818682, z: 0.07206632, w: 0.56772375}
   m_LocalPosition: {x: -7.131, y: 5.091, z: 98.653}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -18283,6 +18296,28 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   CustomBlends: {fileID: 0}
+--- !u!95 &1492048140
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1492048136}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 0}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &1502113079
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23180,6 +23215,8 @@ PlayableDirector:
     value: {fileID: 2042843560}
   - key: {fileID: 4847001691592689759, guid: b4663fbdd931a5945bc8bfd3c5a6f405, type: 2}
     value: {fileID: 2042843557}
+  - key: {fileID: -1190728178327337929, guid: b4663fbdd931a5945bc8bfd3c5a6f405, type: 2}
+    value: {fileID: 1492048140}
   m_ExposedReferences:
     m_References:
     - 5dddb5e86b527844bae04a6c62c73b11: {fileID: 1492048137}
@@ -23203,8 +23240,7 @@ MonoBehaviour:
   - {fileID: 2042843557}
   - {fileID: 169656730}
   timelineObject: {fileID: 0}
-  playerController: {fileID: 97789916}
-  playerRigidbody: {fileID: 97789912}
+  playerToShow: {fileID: 97789909}
 --- !u!1 &2022001885
 GameObject:
   m_ObjectHideFlags: 0
