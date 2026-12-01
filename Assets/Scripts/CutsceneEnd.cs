@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.SceneManagement;
@@ -8,14 +7,18 @@ public class CutsceneEnd : MonoBehaviour
     [Header("Timeline")]
     [SerializeField] private PlayableDirector director;
 
-    [Header("Scene suivante")]
-    [SerializeField] private string nextSceneName = "Boss";
+    [Header("Scene suivante (vide = rester sur place)")]
+    [SerializeField] private string nextSceneName = "";
 
     [Header("Elements a cacher a la fin")]
     [SerializeField] private GameObject[] hideOnEnd;
 
     [Header("Timeline a desactiver")]
     [SerializeField] private GameObject timelineObject;
+
+    [Header("Joueur")]
+    [SerializeField] private MonoBehaviour playerController;   // ThirdPersonController
+    [SerializeField] private Rigidbody playerRigidbody;        // Rigidbody de PlayerArmature
 
     private bool finished = false;
 
@@ -31,15 +34,12 @@ public class CutsceneEnd : MonoBehaviour
             return;
         }
 
-        // On se declenche a la FIN NATURELLE de la timeline, et seulement la.
         director.stopped += OnTimelineFinished;
     }
 
     private void OnTimelineFinished(PlayableDirector d)
     {
-        if (finished)
-            return;
-
+        if (finished) return;
         finished = true;
 
         if (hideOnEnd != null)
@@ -54,9 +54,18 @@ public class CutsceneEnd : MonoBehaviour
         if (timelineObject != null)
             timelineObject.SetActive(false);
 
+        // Le joueur reprend le controle
+        if (playerRigidbody != null)
+            playerRigidbody.linearVelocity = Vector3.zero;
+
+        if (playerController != null)
+            playerController.enabled = true;
+
+        Debug.Log("[CutsceneEnd] Le joueur reprend le controle.");
+
         if (string.IsNullOrEmpty(nextSceneName))
         {
-            Debug.Log("CutsceneEnd : Next Scene Name est vide.");
+            Debug.Log("[CutsceneEnd] On reste dans la scene.");
             return;
         }
 
