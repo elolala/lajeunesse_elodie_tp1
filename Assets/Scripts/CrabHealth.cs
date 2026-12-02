@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class CrabHealth : MonoBehaviour
 {
@@ -8,17 +9,21 @@ public class CrabHealth : MonoBehaviour
     [SerializeField] private float currentHealth;
 
     [Header("UI")]
-    [SerializeField] private GameObject healthBarRoot;   // le Canvas ou le conteneur de la barre
-    [SerializeField] private Image fillImage;            // l'image ROUGE (Fill)
-    [SerializeField] private Image backgroundImage;      // l'image de fond (optionnel)
+    [SerializeField] private GameObject healthBarRoot;   // HealthBarBG
+    [SerializeField] private Image fillImage;            // HealthBarFill (Image Type = Filled)
+    [SerializeField] private Image backgroundImage;      // HealthBarBG (optionnel)
 
     [Header("Couleurs")]
     [SerializeField] private Color fullColor = Color.red;
     [SerializeField] private Color lowColor = new Color(0.6f, 0f, 0f);
 
-    [Header("Options")]
-    [SerializeField] private bool hideWhenFull = false;
-    [SerializeField] private bool hideOnDeath = false;
+    [Header("Boss fight")]
+    [SerializeField] private CrabBossFight bossFight;    // le crabe lui-meme
+
+    [Header("Mort")]
+    [SerializeField] private bool loadSceneOnDeath = false;
+    [SerializeField] private string winSceneName = "Reussite";
+    [SerializeField] private GameObject deathEffect;
 
     private bool dead = false;
 
@@ -32,15 +37,21 @@ public class CrabHealth : MonoBehaviour
     {
         if (dead) return;
 
+        // Invincible pendant la phase d'attaque du boss
+        if (bossFight != null && bossFight.IsInvincible)
+        {
+            Debug.Log("[Boss] Le crabe est protege par la bulle, degats ignores.");
+            return;
+        }
+
         currentHealth -= amount;
+
+        Debug.Log("[Boss] Degats : " + amount + " | vie restante = " + currentHealth);
 
         if (currentHealth <= 0f)
         {
             currentHealth = 0f;
-            dead = true;
-
-            if (hideOnDeath && healthBarRoot != null)
-                healthBarRoot.SetActive(false);
+            Die();
         }
 
         UpdateBar();
@@ -54,6 +65,27 @@ public class CrabHealth : MonoBehaviour
         UpdateBar();
     }
 
+    private void Die()
+    {
+        if (dead) return;
+
+        dead = true;
+
+        if (bossFight != null)
+            bossFight.OnBossDied();
+
+        if (deathEffect != null)
+            deathEffect.SetActive(true);
+
+        if (healthBarRoot != null)
+            healthBarRoot.SetActive(false);
+
+        Debug.Log("[Boss] Crabe mort.");
+
+        if (loadSceneOnDeath)
+            SceneManager.LoadScene(winSceneName);
+    }
+
     private void UpdateBar()
     {
         float ratio = maxHealth > 0f ? currentHealth / maxHealth : 0f;
@@ -63,8 +95,5 @@ public class CrabHealth : MonoBehaviour
             fillImage.fillAmount = ratio;
             fillImage.color = Color.Lerp(lowColor, fullColor, ratio);
         }
-
-        if (healthBarRoot != null && hideWhenFull)
-            healthBarRoot.SetActive(ratio < 1f);
     }
 }
