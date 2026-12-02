@@ -15,13 +15,13 @@ public class CannonPrompt : MonoBehaviour
 
     [Header("Tir")]
     [SerializeField] private Key shootKey = Key.E;
-    [SerializeField] private float damage = 10f;
+    [SerializeField] private float damage = 20f;
     [SerializeField] private AudioClip cannonSound;
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private float shootCooldown = 0.5f;
 
     [Header("Debug")]
-    [SerializeField] private bool showLogs = false;
+    [SerializeField] private bool showLogs = true;
 
     private bool playerInRange = false;
     private bool wasVisible = false;
@@ -40,11 +40,21 @@ public class CannonPrompt : MonoBehaviour
 
         if (promptUI != null)
             promptUI.SetActive(false);
+
+        Debug.Log("[CannonPrompt][Start] promptUI=" + (promptUI != null ? promptUI.name : "NULL")
+                  + " | bossFight=" + (bossFight != null ? "OK" : "NULL")
+                  + " | player=" + (player != null ? player.name : "NULL")
+                  + " | audioSource=" + (audioSource != null ? "OK" : "NULL")
+                  + " | cannonSound=" + (cannonSound != null ? cannonSound.name : "NULL"));
     }
 
     void Update()
     {
-        if (promptUI == null) return;
+        if (promptUI == null)
+        {
+            Debug.LogWarning("[CannonPrompt] promptUI est NULL : rien a afficher.");
+            return;
+        }
 
         // 1. Le joueur est-il assez proche ?
         if (player != null)
@@ -66,7 +76,8 @@ public class CannonPrompt : MonoBehaviour
 
             if (showLogs)
                 Debug.Log("[CannonPrompt] Prompt " + (visible ? "affiche" : "cache")
-                          + " | proche=" + playerInRange + " | tour du joueur=" + playerTurn);
+                          + " | proche=" + playerInRange
+                          + " | tour du joueur=" + playerTurn);
         }
 
         // 4. Tir avec E, seulement quand le prompt est visible
@@ -79,29 +90,44 @@ public class CannonPrompt : MonoBehaviour
 
     private void Shoot()
     {
-        if (!canShoot) return;
+        if (!canShoot)
+        {
+            Debug.Log("[CannonPrompt] Tir ignore : cooldown en cours.");
+            return;
+        }
 
         canShoot = false;
 
         // 1. Son du canon
         if (audioSource != null && cannonSound != null)
+        {
             audioSource.PlayOneShot(cannonSound);
+            Debug.Log("[CannonPrompt] Son canon joue : " + cannonSound.name);
+        }
+        else
+        {
+            Debug.LogWarning("[CannonPrompt] Pas de son : audioSource=" + (audioSource != null)
+                             + " | cannonSound=" + (cannonSound != null));
+        }
 
         // 2. Degats au crabe
         CrabHealth health = bossFight != null ? bossFight.GetComponent<CrabHealth>() : null;
 
         if (health != null)
+        {
             health.TakeDamage(damage);
+            Debug.Log("[CannonPrompt] Degats envoyes : " + damage);
+        }
         else
+        {
             Debug.LogWarning("[CannonPrompt] CrabHealth introuvable sur le crabe.");
+        }
 
         // 3. Le crabe reprend son attaque : bulle + bombes
         if (bossFight != null)
             bossFight.OnPlayerShot();
 
-        Debug.Log("[Cannon] Tir ! degats = " + damage);
-
-        // 4. Petit delai pour eviter le spam
+        // 4. Delai pour eviter le spam
         Invoke(nameof(ResetShoot), shootCooldown);
     }
 
