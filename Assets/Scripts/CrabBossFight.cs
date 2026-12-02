@@ -36,7 +36,6 @@ public class CrabBossFight : MonoBehaviour
         if (crabHealth == null)
             crabHealth = GetComponent<CrabHealth>();
 
-        // AudioSource dedie, en 2D : le son s'entend partout dans l'arene
         audioSource = GetComponent<AudioSource>();
         if (audioSource == null)
             audioSource = gameObject.AddComponent<AudioSource>();
@@ -50,10 +49,6 @@ public class CrabBossFight : MonoBehaviour
 
         if (bombAttack != null)
             bombAttack.StopAttack();
-
-        Debug.Log("[Boss][Start] shieldBubble=" + (shieldBubble != null ? "OK" : "NULL")
-                  + " | bubbleOnSound=" + (bubbleOnSound != null ? bubbleOnSound.name : "NULL")
-                  + " | bubbleOffSound=" + (bubbleOffSound != null ? bubbleOffSound.name : "NULL"));
     }
 
     public void StartFight()
@@ -67,6 +62,18 @@ public class CrabBossFight : MonoBehaviour
 
         Debug.Log("[Boss] Combat lance.");
         StartCoroutine(FightLoop(startWithAttackPhase));
+    }
+
+    // Appele quand le joueur tire au canon : la phase vulnerable s'arrete tout de suite
+    public void OnPlayerShot()
+    {
+        if (!running || dead) return;
+        if (invincible) return;
+
+        Debug.Log("[Boss] Tir du joueur : fin de la phase vulnerable, retour en ATTAQUE.");
+
+        StopAllCoroutines();
+        StartCoroutine(FightLoop(true));
     }
 
     private IEnumerator FightLoop(bool startWithAttack)
@@ -95,17 +102,7 @@ public class CrabBossFight : MonoBehaviour
         AudioClip clip = attacking ? bubbleOnSound : bubbleOffSound;
 
         if (audioSource != null && clip != null)
-        {
             audioSource.PlayOneShot(clip, bubbleSoundVolume);
-            Debug.Log("[Boss] Son bulle joue : " + clip.name
-                      + " | length=" + clip.length.ToString("F2") + "s"
-                      + " | spatialBlend=" + audioSource.spatialBlend);
-        }
-        else if (clip == null)
-        {
-            Debug.LogWarning("[Boss] Aucun son assigne pour la phase "
-                             + (attacking ? "ATTAQUE" : "VULNERABLE"));
-        }
 
         if (bombAttack != null)
         {

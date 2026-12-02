@@ -9,16 +9,21 @@ public class CrabHealth : MonoBehaviour
     [SerializeField] private float currentHealth;
 
     [Header("UI")]
-    [SerializeField] private GameObject healthBarRoot;   // HealthBarBG
-    [SerializeField] private Image fillImage;            // HealthBarFill (Image Type = Filled)
-    [SerializeField] private Image backgroundImage;      // HealthBarBG (optionnel)
+    [SerializeField] private GameObject healthBarRoot;
+    [SerializeField] private Image fillImage;
+    [SerializeField] private Image backgroundImage;
 
     [Header("Couleurs")]
     [SerializeField] private Color fullColor = Color.red;
     [SerializeField] private Color lowColor = new Color(0.6f, 0f, 0f);
 
+    [Header("Flash degats")]
+    [SerializeField] private Renderer[] renderers;
+    [SerializeField] private Color flashColor = Color.red;
+    [SerializeField] private float flashDuration = 0.15f;
+
     [Header("Boss fight")]
-    [SerializeField] private CrabBossFight bossFight;    // le crabe lui-meme
+    [SerializeField] private CrabBossFight bossFight;
 
     [Header("Mort")]
     [SerializeField] private bool loadSceneOnDeath = false;
@@ -26,6 +31,7 @@ public class CrabHealth : MonoBehaviour
     [SerializeField] private GameObject deathEffect;
 
     private bool dead = false;
+    private MaterialPropertyBlock block;
 
     void Start()
     {
@@ -37,7 +43,6 @@ public class CrabHealth : MonoBehaviour
     {
         if (dead) return;
 
-        // Invincible pendant la phase d'attaque du boss
         if (bossFight != null && bossFight.IsInvincible)
         {
             Debug.Log("[Boss] Le crabe est protege par la bulle, degats ignores.");
@@ -55,6 +60,7 @@ public class CrabHealth : MonoBehaviour
         }
 
         UpdateBar();
+        StartCoroutine(FlashRoutine());
     }
 
     public void Heal(float amount)
@@ -94,6 +100,35 @@ public class CrabHealth : MonoBehaviour
         {
             fillImage.fillAmount = ratio;
             fillImage.color = Color.Lerp(lowColor, fullColor, ratio);
+        }
+    }
+
+    private System.Collections.IEnumerator FlashRoutine()
+    {
+        if (renderers == null || renderers.Length == 0)
+            yield break;
+
+        if (block == null)
+            block = new MaterialPropertyBlock();
+
+        // Rouge
+        foreach (var r in renderers)
+        {
+            if (r == null) continue;
+
+            r.GetPropertyBlock(block);
+            block.SetColor("_BaseColor", flashColor);
+            block.SetColor("_Color", flashColor);
+            r.SetPropertyBlock(block);
+        }
+
+        yield return new WaitForSeconds(flashDuration);
+
+        // Retour a la normale
+        foreach (var r in renderers)
+        {
+            if (r == null) continue;
+            r.SetPropertyBlock(null);
         }
     }
 }
