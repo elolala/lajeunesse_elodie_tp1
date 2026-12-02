@@ -92,15 +92,21 @@ public class CrabHealth : MonoBehaviour
             SceneManager.LoadScene(winSceneName);
     }
 
+    // La barre se reduit par l'ECHELLE (compatible avec Image Type = Sliced)
     private void UpdateBar()
     {
         float ratio = maxHealth > 0f ? currentHealth / maxHealth : 0f;
 
-        if (fillImage != null)
-        {
-            fillImage.fillAmount = ratio;
-            fillImage.color = Color.Lerp(lowColor, fullColor, ratio);
-        }
+        if (fillImage == null) return;
+
+        RectTransform rt = fillImage.rectTransform;
+
+        // Le bord gauche reste fixe : la barre se vide vers la droite
+        rt.pivot = new Vector2(0f, 0.5f);
+
+        rt.localScale = new Vector3(ratio, 1f, 1f);
+
+        fillImage.color = Color.Lerp(lowColor, fullColor, ratio);
     }
 
     private System.Collections.IEnumerator FlashRoutine()
@@ -111,7 +117,6 @@ public class CrabHealth : MonoBehaviour
         if (block == null)
             block = new MaterialPropertyBlock();
 
-        // Rouge
         foreach (var r in renderers)
         {
             if (r == null) continue;
@@ -124,7 +129,6 @@ public class CrabHealth : MonoBehaviour
 
         yield return new WaitForSeconds(flashDuration);
 
-        // Retour a la normale
         foreach (var r in renderers)
         {
             if (r == null) continue;
