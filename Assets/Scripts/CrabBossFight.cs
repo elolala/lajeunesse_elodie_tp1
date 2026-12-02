@@ -10,9 +10,15 @@ public class CrabBossFight : MonoBehaviour
 
     [Header("Bulle d'invincibilite")]
     [SerializeField] private GameObject shieldBubble;
+    [SerializeField] private AudioClip bubbleOnSound;
+    [SerializeField] private AudioClip bubbleOffSound;
+    [SerializeField] private float bubbleSoundVolume = 1f;
 
     [Header("Attaques du crabe")]
-    [SerializeField] private MonoBehaviour attackScript;
+    [SerializeField] private BombAttack bombAttack;
+
+    [Header("Arene")]
+    [SerializeField] private BossArena arena;
 
     [Header("Vie")]
     [SerializeField] private CrabHealth crabHealth;
@@ -21,6 +27,8 @@ public class CrabBossFight : MonoBehaviour
     private bool running = false;
     private bool dead = false;
 
+    private AudioSource audioSource;
+
     public bool IsInvincible { get { return invincible; } }
 
     void Start()
@@ -28,11 +36,24 @@ public class CrabBossFight : MonoBehaviour
         if (crabHealth == null)
             crabHealth = GetComponent<CrabHealth>();
 
+        // AudioSource dedie, en 2D : le son s'entend partout dans l'arene
+        audioSource = GetComponent<AudioSource>();
+        if (audioSource == null)
+            audioSource = gameObject.AddComponent<AudioSource>();
+
+        audioSource.playOnAwake = false;
+        audioSource.loop = false;
+        audioSource.spatialBlend = 0f;
+
         if (shieldBubble != null)
             shieldBubble.SetActive(false);
 
-        if (attackScript != null)
-            attackScript.enabled = false;
+        if (bombAttack != null)
+            bombAttack.StopAttack();
+
+        Debug.Log("[Boss][Start] shieldBubble=" + (shieldBubble != null ? "OK" : "NULL")
+                  + " | bubbleOnSound=" + (bubbleOnSound != null ? bubbleOnSound.name : "NULL")
+                  + " | bubbleOffSound=" + (bubbleOffSound != null ? bubbleOffSound.name : "NULL"));
     }
 
     public void StartFight()
@@ -40,12 +61,12 @@ public class CrabBossFight : MonoBehaviour
         if (running || dead) return;
 
         running = true;
-        Debug.Log("[Boss] Combat lance.");
 
-        if (startWithAttackPhase)
-            StartCoroutine(FightLoop(true));
-        else
-            StartCoroutine(FightLoop(false));
+        if (arena != null)
+            arena.Activate();
+
+        Debug.Log("[Boss] Combat lance.");
+        StartCoroutine(FightLoop(startWithAttackPhase));
     }
 
     private IEnumerator FightLoop(bool startWithAttack)
@@ -71,12 +92,30 @@ public class CrabBossFight : MonoBehaviour
         if (shieldBubble != null)
             shieldBubble.SetActive(attacking);
 
-        if (attackScript != null)
-            attackScript.enabled = attacking;
+        AudioClip clip = attacking ? bubbleOnSound : bubbleOffSound;
+
+        if (audioSource != null && clip != null)
+        {
+            audioSource.PlayOneShot(clip, bubbleSoundVolume);
+            Debug.Log("[Boss] Son bulle joue : " + clip.name
+                      + " | length=" + clip.length.ToString("F2") + "s"
+                      + " | spatialBlend=" + audioSource.spatialBlend);
+        }
+        else if (clip == null)
+        {
+            Debug.LogWarning("[Boss] Aucun son assigne pour la phase "
+                             + (attacking ? "ATTAQUE" : "VULNERABLE"));
+        }
+
+        if (bombAttack != null)
+        {
+            if (attacking) bombAttack.StartAttack();
+            else bombAttack.StopAttack();
+        }
 
         Debug.Log(attacking
-            ? "[Boss] Phase ATTAQUE - le crabe est invincible."
-            : "[Boss] Phase VULNERABLE - le crabe peut etre frappe.");
+            ? "[Boss] Phase ATTAQUE (" + attackPhaseDuration + "s)."
+            : "[Boss] Phase VULNERABLE (" + vulnerablePhaseDuration + "s).");
     }
 
     public void OnBossDied()
@@ -90,9 +129,15 @@ public class CrabBossFight : MonoBehaviour
         if (shieldBubble != null)
             shieldBubble.SetActive(false);
 
-        if (attackScript != null)
-            attackScript.enabled = false;
+        if (audioSource != null && bubbleOffSound != null)
+            audioSource.PlayOneShot(bubbleOffSound, bubbleSoundVolume);
 
-        Debug.Log("[Boss] Crabe mort.");
+        if (bombAttack != null)
+            bombAttack.StopAttack();
+
+        if (arena != null)
+            arena.Deactivate();
+
+        Debug.Log("[Boss] Crabe mort, combat termine.");
     }
 }

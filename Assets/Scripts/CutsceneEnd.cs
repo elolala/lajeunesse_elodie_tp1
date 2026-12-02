@@ -14,13 +14,16 @@ public class CutsceneEnd : MonoBehaviour
     [SerializeField] private GameObject[] hideOnEnd;
 
     [Header("Elements a afficher a la fin")]
-    [SerializeField] private GameObject[] showOnEnd;    // glisse HealthBarBG ici
+    [SerializeField] private GameObject[] showOnEnd;
 
     [Header("Timeline a desactiver")]
     [SerializeField] private GameObject timelineObject;
 
     [Header("Joueur a remettre")]
     [SerializeField] private GameObject playerToShow;
+
+    [Header("Boss fight")]
+    [SerializeField] private CrabBossFight bossFight;
 
     private bool finished = false;
 
@@ -36,6 +39,8 @@ public class CutsceneEnd : MonoBehaviour
             return;
         }
 
+        Debug.Log("[CutsceneEnd][Start] bossFight=" + (bossFight != null ? bossFight.name : "NULL"));
+
         director.stopped += OnTimelineFinished;
     }
 
@@ -44,17 +49,20 @@ public class CutsceneEnd : MonoBehaviour
         if (finished) return;
         finished = true;
 
-        // 1. On eteint ce qui doit disparaitre
+        Debug.Log("[CutsceneEnd] Timeline terminee.");
+
         if (hideOnEnd != null)
         {
             foreach (GameObject go in hideOnEnd)
             {
                 if (go != null)
+                {
                     go.SetActive(false);
+                    Debug.Log("[CutsceneEnd] Cache : " + go.name);
+                }
             }
         }
 
-        // 2. On allume ce qui doit apparaitre (barre de vie du boss)
         if (showOnEnd != null)
         {
             foreach (GameObject go in showOnEnd)
@@ -70,11 +78,18 @@ public class CutsceneEnd : MonoBehaviour
         if (timelineObject != null)
             timelineObject.SetActive(false);
 
-        // 3. Le joueur revient
         if (playerToShow != null)
             playerToShow.SetActive(true);
 
-        Debug.Log("[CutsceneEnd] Fin de cutscene.");
+        if (bossFight != null)
+        {
+            Debug.Log("[CutsceneEnd] Appel de StartFight().");
+            bossFight.StartFight();
+        }
+        else
+        {
+            Debug.LogWarning("[CutsceneEnd] bossFight est NULL : le combat ne demarrera pas. Glisse le crabe dans le champ Boss Fight.");
+        }
 
         if (string.IsNullOrEmpty(nextSceneName))
             return;
