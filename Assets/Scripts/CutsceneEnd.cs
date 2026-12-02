@@ -13,11 +13,14 @@ public class CutsceneEnd : MonoBehaviour
     [Header("Elements a cacher a la fin")]
     [SerializeField] private GameObject[] hideOnEnd;
 
+    [Header("Elements a afficher a la fin")]
+    [SerializeField] private GameObject[] showOnEnd;    // glisse HealthBarBG ici
+
     [Header("Timeline a desactiver")]
     [SerializeField] private GameObject timelineObject;
 
     [Header("Joueur a remettre")]
-    [SerializeField] private GameObject playerToShow;   // le meme PlayerArmature
+    [SerializeField] private GameObject playerToShow;
 
     private bool finished = false;
 
@@ -41,6 +44,7 @@ public class CutsceneEnd : MonoBehaviour
         if (finished) return;
         finished = true;
 
+        // 1. On eteint ce qui doit disparaitre
         if (hideOnEnd != null)
         {
             foreach (GameObject go in hideOnEnd)
@@ -50,15 +54,27 @@ public class CutsceneEnd : MonoBehaviour
             }
         }
 
+        // 2. On allume ce qui doit apparaitre (barre de vie du boss)
+        if (showOnEnd != null)
+        {
+            foreach (GameObject go in showOnEnd)
+            {
+                if (go != null)
+                {
+                    go.SetActive(true);
+                    Debug.Log("[CutsceneEnd] Affiche : " + go.name);
+                }
+            }
+        }
+
         if (timelineObject != null)
             timelineObject.SetActive(false);
 
-        // Le joueur revient
+        // 3. Le joueur revient
         if (playerToShow != null)
-        {
             playerToShow.SetActive(true);
-            Debug.Log("[CutsceneEnd] Joueur reactive.");
-        }
+
+        Debug.Log("[CutsceneEnd] Fin de cutscene.");
 
         if (string.IsNullOrEmpty(nextSceneName))
             return;
