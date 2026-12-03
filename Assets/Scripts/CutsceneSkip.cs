@@ -9,14 +9,16 @@ public class CutsceneSkip : MonoBehaviour
 
     [Header("Reglages")]
     [SerializeField] private Key skipKey = Key.Enter;
-    [SerializeField] private float minDelay = 0.5f;      // empeche le skip instantane
+    [SerializeField] private float minDelay = 0.5f;
 
-    [Header("Optionnel")]
-    [SerializeField] private GameObject skipHint;         // texte "Entree pour passer"
-    [SerializeField] private float hintHideTime = 3f;     // le hint disparait apres N secondes
+    [Header("Elements a cacher au skip")]
+    [SerializeField] private GameObject[] hideOnSkip;
+
+    [Header("Timeline a desactiver")]
+    [SerializeField] private GameObject timelineObject;
 
     private float startTime;
-    private bool skipped = false;
+    private bool finished = false;
 
     void Start()
     {
@@ -31,58 +33,45 @@ public class CutsceneSkip : MonoBehaviour
         }
 
         startTime = Time.time;
-
-        // S'abonne a la fin de la timeline
         director.stopped += OnTimelineStopped;
-
-        if (skipHint != null)
-            StartCoroutine(HideHint());
     }
 
     void Update()
     {
-        if (skipped || !enabled)
-            return;
-
-        // Delai minimum avant de pouvoir passer
-        if (Time.time - startTime < minDelay)
-            return;
+        if (finished || !enabled) return;
+        if (Time.time - startTime < minDelay) return;
 
         if (Keyboard.current != null && Keyboard.current[skipKey].wasPressedThisFrame)
         {
-            Skip();
+            if (director.state == PlayState.Playing)
+                director.Stop();
+            else
+                OnTimelineStopped(director);
         }
-    }
-
-    private void Skip()
-    {
-        skipped = true;
-
-        if (director != null && director.state == PlayState.Playing)
-            director.Stop();   // Stop() declenche l'evenement stopped
-        else
-            OnTimelineStopped(director);
     }
 
     private void OnTimelineStopped(PlayableDirector d)
     {
-        // Ici : ce qui doit se passer apres la cutscene.
-        // Si ta timeline lance deja une autre scene via un Signal,
-        // tu peux laisser cette methode vide.
+        if (finished) return;
+        finished = true;
 
-        if (skipHint != null)
-            skipHint.SetActive(false);
+        // On eteint la bulle et tout ce qui est liste
+        if (hideOnSkip != null)
+        {
+            foreach (GameObject go in hideOnSkip)
+            {
+                if (go != null)
+                {
+                    go.SetActive(false);
+                    Debug.Log("[CutsceneSkip] Cache : " + go.name);
+                }
+            }
+        }
 
-        // Decommente si tu veux charger la scene suivante manuellement :
-        // UnityEngine.SceneManagement.SceneManager.LoadScene("ile");
-    }
+        if (timelineObject != null)
+            timelineObject.SetActive(false);
 
-    private System.Collections.IEnumerator HideHint()
-    {
-        yield return new WaitForSeconds(hintHideTime);
-
-        if (skipHint != null)
-            skipHint.SetActive(false);
+        Debug.Log("[CutsceneSkip] Cutscene sautee.");
     }
 
     void OnDestroy()
