@@ -81445,7 +81445,6 @@ MonoBehaviour:
   acceleration: 15
   turnSpeed: 100
   verticalSwimSpeed: 7
-  rotationPivotOffset: {x: 0, y: 1, z: 0}
   terrainLimit: {fileID: 0}
   terrainClearance: 0.1
   clampToWorldHeight: 0
@@ -247505,7 +247504,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CutsceneEnd
   director: {fileID: 2019574937}
-  nextSceneName: Boss
+  nextSceneName: Reussite2
   hideOnEnd:
   - {fileID: 1298140023}
   - {fileID: 889236541}

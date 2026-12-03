@@ -3179,10 +3179,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 456671628019061931, guid: d358068ced7f8f941a30f8a6fc0214ea, type: 3}
-      propertyPath: m_Mesh
-      value: 
-      objectReference: {fileID: 4300000, guid: 3f93d734e137d39409a125ccd8e48742, type: 3}
     - target: {fileID: 100024, guid: e71c52f6004faa04086eaeae3f88130c, type: 3}
       propertyPath: m_Name
       value: Cute_Crab_B
@@ -3239,10 +3235,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -3.067
       objectReference: {fileID: 0}
+    - target: {fileID: 9500000, guid: e71c52f6004faa04086eaeae3f88130c, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: e21710d8e6f731e449b76b58f32a553b, type: 2}
     - target: {fileID: 13700000, guid: e71c52f6004faa04086eaeae3f88130c, type: 3}
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 4300000, guid: 6aa649479746c444abf797ceb857e408, type: 3}
+    - target: {fileID: 456671628019061931, guid: d358068ced7f8f941a30f8a6fc0214ea, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 3f93d734e137d39409a125ccd8e48742, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
