@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Playables;
 using UnityEngine.SceneManagement;
 
 public class CrabHealth : MonoBehaviour
@@ -25,10 +26,22 @@ public class CrabHealth : MonoBehaviour
     [Header("Boss fight")]
     [SerializeField] private CrabBossFight bossFight;
 
-    [Header("Mort")]
+    [Header("Cutscene de mort")]
+    [SerializeField] private PlayableDirector deathCutscene;
+    [SerializeField] private GameObject[] hideOnDeath;
+    [SerializeField] private GameObject[] showOnDeath;
+    [SerializeField] private GameObject deathEffect;
+    [SerializeField] private Animator crabAnimator;
+    [SerializeField] private string deathTriggerName = "Death";
+
+    [Header("Son de la cutscene de mort")]
+    [SerializeField] private AudioClip deathCutsceneSound;
+    [SerializeField] private AudioSource deathSoundSource;
+    [SerializeField] private float deathSoundVolume = 1f;
+
+    [Header("Mort - secours")]
     [SerializeField] private bool loadSceneOnDeath = false;
     [SerializeField] private string winSceneName = "Reussite";
-    [SerializeField] private GameObject deathEffect;
 
     private bool dead = false;
     private MaterialPropertyBlock block;
@@ -37,6 +50,13 @@ public class CrabHealth : MonoBehaviour
     {
         currentHealth = maxHealth;
         UpdateBar();
+
+        if (deathSoundSource != null)
+        {
+            deathSoundSource.playOnAwake = false;
+            deathSoundSource.loop = false;
+            deathSoundSource.spatialBlend = 0f;
+        }
     }
 
     public void TakeDamage(float amount)
@@ -77,8 +97,30 @@ public class CrabHealth : MonoBehaviour
 
         dead = true;
 
+        Debug.Log("[Boss] Crabe mort.");
+
+        // 1. On arrete le combat AVANT tout le reste
         if (bossFight != null)
             bossFight.OnBossDied();
+
+        // 2. Son de la cutscene : AudioSource dedie, independant du crabe
+        if (deathCutsceneSound != null)
+        {
+            if (deathSoundSource != null)
+            {
+                deathSoundSource.PlayOneShot(deathCutsceneSound, deathSoundVolume);
+                Debug.Log("[Boss] Son cutscene joue (AudioSource) : " + deathCutsceneSound.name);
+            }
+            else
+            {
+                AudioSource.PlayClipAtPoint(deathCutsceneSound, transform.position, deathSoundVolume);
+                Debug.Log("[Boss] Son cutscene joue (fallback) : " + deathCutsceneSound.name);
+            }
+        }
+
+        // 3. L'animator peut jouer la mort
+        if (crabAnimator != null && !string.IsNullOrEmpty(deathTriggerName))
+            crabAnimator.SetTrigger(deathTriggerName);
 
         if (deathEffect != null)
             deathEffect.SetActive(true);
@@ -86,13 +128,46 @@ public class CrabHealth : MonoBehaviour
         if (healthBarRoot != null)
             healthBarRoot.SetActive(false);
 
-        Debug.Log("[Boss] Crabe mort.");
+        // 4. On eteint les originaux
+        if (hideOnDeath != null)
+        {
+            foreach (GameObject go in hideOnDeath)
+            {
+                if (go != null)
+                {
+                    go.SetActive(false);
+                    Debug.Log("[Boss] Cache : " + go.name);
+                }
+            }
+        }
+
+        // 5. On allume les doublures
+        if (showOnDeath != null)
+        {
+            foreach (GameObject go in showOnDeath)
+            {
+                if (go != null)
+                {
+                    go.SetActive(true);
+                    Debug.Log("[Boss] Affiche : " + go.name);
+                }
+            }
+        }
+
+        // 6. On lance la cutscene
+        if (deathCutscene != null)
+        {
+            deathCutscene.gameObject.SetActive(true);
+            deathCutscene.Play();
+
+            Debug.Log("[Boss] Cutscene de mort lancee.");
+            return;
+        }
 
         if (loadSceneOnDeath)
             SceneManager.LoadScene(winSceneName);
     }
 
-    // La barre se reduit par l'ECHELLE (compatible avec Image Type = Sliced)
     private void UpdateBar()
     {
         float ratio = maxHealth > 0f ? currentHealth / maxHealth : 0f;
@@ -101,9 +176,7 @@ public class CrabHealth : MonoBehaviour
 
         RectTransform rt = fillImage.rectTransform;
 
-        // Le bord gauche reste fixe : la barre se vide vers la droite
         rt.pivot = new Vector2(0f, 0.5f);
-
         rt.localScale = new Vector3(ratio, 1f, 1f);
 
         fillImage.color = Color.Lerp(lowColor, fullColor, ratio);

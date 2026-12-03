@@ -4160,6 +4160,7 @@ GameObject:
   m_Component:
   - component: {fileID: 354378348}
   - component: {fileID: 354378349}
+  - component: {fileID: 354378350}
   m_Layer: 0
   m_Name: DirectorCrabDeath
   m_TagString: Untagged
@@ -4192,7 +4193,7 @@ PlayableDirector:
   m_Enabled: 1
   serializedVersion: 3
   m_PlayableAsset: {fileID: 11400000, guid: 42fa64af925035c4c94f34d01a18a90c, type: 2}
-  m_InitialState: 1
+  m_InitialState: 0
   m_WrapMode: 2
   m_DirectorUpdateMode: 1
   m_InitialTime: 0
@@ -4205,10 +4206,31 @@ PlayableDirector:
     value: {fileID: 1311378146}
   - key: {fileID: -6160444550441060468, guid: 42fa64af925035c4c94f34d01a18a90c, type: 2}
     value: {fileID: 1492048136}
+  - key: {fileID: 6632784078147139708, guid: 42fa64af925035c4c94f34d01a18a90c, type: 2}
+    value: {fileID: 1548011955}
   m_ExposedReferences:
     m_References:
     - d74656bcb10a3e342a1b4e7efc913b18: {fileID: 2042843558}
     - 854fb137ea8cf8248b32f97739069640: {fileID: 1492048137}
+--- !u!114 &354378350
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 354378347}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30a65dd966bf3f746b39fb0285185712, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CutsceneEnd
+  director: {fileID: 354378349}
+  nextSceneName: Reussite
+  hideOnEnd: []
+  showOnEnd: []
+  timelineObject: {fileID: 0}
+  playerToShow: {fileID: 0}
+  bossFight: {fileID: 0}
 --- !u!1001 &360495296
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4357,6 +4379,135 @@ Transform:
   m_Children:
   - {fileID: 421171610}
   m_Father: {fileID: 360836768}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &376088047
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 376088049}
+  - component: {fileID: 376088048}
+  m_Layer: 0
+  m_Name: DeathSound
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!82 &376088048
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 376088047}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!4 &376088049
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 376088047}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -4.60796, y: 2.04059, z: 51.45999}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &384673369
 GameObject:
@@ -7712,9 +7863,21 @@ MonoBehaviour:
   flashColor: {r: 1, g: 0, b: 0, a: 1}
   flashDuration: 0.15
   bossFight: {fileID: 515409712}
-  loadSceneOnDeath: 1
-  winSceneName: Reussite
+  deathCutscene: {fileID: 354378349}
+  hideOnDeath:
+  - {fileID: 97789909}
+  - {fileID: 515409707}
+  showOnDeath:
+  - {fileID: 1010544222}
+  - {fileID: 1548011955}
   deathEffect: {fileID: 0}
+  crabAnimator: {fileID: 0}
+  deathTriggerName: Death
+  deathCutsceneSound: {fileID: 8300000, guid: dc722f65426f8834d958f0574ad2c7e4, type: 3}
+  deathSoundSource: {fileID: 376088048}
+  deathSoundVolume: 1
+  loadSceneOnDeath: 0
+  winSceneName: Reussite
 --- !u!114 &515409712
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11345,8 +11508,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 835296836}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.04749697, y: -0.818682, z: 0.07206632, w: 0.56772375}
-  m_LocalPosition: {x: -7.131, y: 5.091, z: 98.653}
+  m_LocalRotation: {x: 0, y: 0.61865294, z: 0, w: 0.7856644}
+  m_LocalPosition: {x: -92.49696, y: 3.9953, z: 105.51742}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -13199,6 +13362,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1613381105}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1010544222 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 100024, guid: 6aa649479746c444abf797ceb857e408, type: 3}
+  m_PrefabInstance: {fileID: 1937548909}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1012681343
 GameObject:
   m_ObjectHideFlags: 0
@@ -21006,7 +21174,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 2d2718ca31a8cdb4096ecb85c3728437, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 2d2718ca31a8cdb4096ecb85c3728437, type: 3}
       propertyPath: m_TagString
@@ -25860,6 +26028,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cute_Crab_C (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 100024, guid: 6aa649479746c444abf797ceb857e408, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 6aa649479746c444abf797ceb857e408, type: 3}
       propertyPath: m_LocalRotation.w
       value: 0.18219733
@@ -28637,3 +28809,4 @@ SceneRoots:
   - {fileID: 1492427805}
   - {fileID: 1936311456}
   - {fileID: 354378348}
+  - {fileID: 376088049}
