@@ -20,8 +20,11 @@ public class CannonPrompt : MonoBehaviour
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private float shootCooldown = 0.5f;
 
+    [Header("Highlight")]
+    [SerializeField] private CannonHighlight highlight;
+
     [Header("Debug")]
-    [SerializeField] private bool showLogs = true;
+    [SerializeField] private bool showLogs = false;
 
     private bool playerInRange = false;
     private bool wasVisible = false;
@@ -41,20 +44,19 @@ public class CannonPrompt : MonoBehaviour
         if (promptUI != null)
             promptUI.SetActive(false);
 
-        Debug.Log("[CannonPrompt][Start] promptUI=" + (promptUI != null ? promptUI.name : "NULL")
-                  + " | bossFight=" + (bossFight != null ? "OK" : "NULL")
-                  + " | player=" + (player != null ? player.name : "NULL")
-                  + " | audioSource=" + (audioSource != null ? "OK" : "NULL")
-                  + " | cannonSound=" + (cannonSound != null ? cannonSound.name : "NULL"));
+        if (highlight != null)
+            highlight.SetHighlight(false);
+    }
+
+    // Ce canon a-t-il le droit de tirer (alternance) ?
+    public bool IsAllowed()
+    {
+        return CannonManager.Instance == null || CannonManager.Instance.CanFire(this);
     }
 
     void Update()
     {
-        if (promptUI == null)
-        {
-            Debug.LogWarning("[CannonPrompt] promptUI est NULL : rien a afficher.");
-            return;
-        }
+        if (promptUI == null) return;
 
         // 1. Le joueur est-il assez proche ?
         if (player != null)
@@ -66,21 +68,29 @@ public class CannonPrompt : MonoBehaviour
         // 2. Est-ce le tour du joueur ?
         bool playerTurn = bossFight == null || !bossFight.IsInvincible;
 
-        // 3. Visible seulement si proche ET que le crabe n'attaque pas
-        bool visible = playerInRange && playerTurn;
+        // 3. Ce n'est pas le meme canon qu'au tir precedent ?
+        bool allowed = IsAllowed();
+
+        // 4. Visible seulement si les trois conditions sont reunies
+        bool visible = playerInRange && playerTurn && allowed;
 
         if (visible != wasVisible)
         {
             promptUI.SetActive(visible);
             wasVisible = visible;
 
+            // Highlight vert sur le canon utilisable
+            if (highlight != null)
+                highlight.SetHighlight(visible);
+
             if (showLogs)
                 Debug.Log("[CannonPrompt] Prompt " + (visible ? "affiche" : "cache")
                           + " | proche=" + playerInRange
-                          + " | tour du joueur=" + playerTurn);
+                          + " | tour du joueur=" + playerTurn
+                          + " | autorise=" + allowed);
         }
 
-        // 4. Tir avec E, seulement quand le prompt est visible
+        // 5. Tir avec E, seulement quand le prompt est visible
         if (visible && Keyboard.current != null
             && Keyboard.current[shootKey].wasPressedThisFrame)
         {
@@ -90,44 +100,34 @@ public class CannonPrompt : MonoBehaviour
 
     private void Shoot()
     {
-        if (!canShoot)
-        {
-            Debug.Log("[CannonPrompt] Tir ignore : cooldown en cours.");
-            return;
-        }
+        if (!canShoot) return;
 
         canShoot = false;
 
         // 1. Son du canon
         if (audioSource != null && cannonSound != null)
-        {
             audioSource.PlayOneShot(cannonSound);
-            Debug.Log("[CannonPrompt] Son canon joue : " + cannonSound.name);
-        }
-        else
-        {
-            Debug.LogWarning("[CannonPrompt] Pas de son : audioSource=" + (audioSource != null)
-                             + " | cannonSound=" + (cannonSound != null));
-        }
 
         // 2. Degats au crabe
         CrabHealth health = bossFight != null ? bossFight.GetComponent<CrabHealth>() : null;
 
         if (health != null)
-        {
             health.TakeDamage(damage);
-            Debug.Log("[CannonPrompt] Degats envoyes : " + damage);
-        }
-        else
-        {
-            Debug.LogWarning("[CannonPrompt] CrabHealth introuvable sur le crabe.");
-        }
 
-        // 3. Le crabe reprend son attaque : bulle + bombes
+        // 3. On enregistre ce canon comme le dernier utilise
+        if (CannonManager.Instance != null)
+            CannonManager.Instance.RegisterShot(this);
+
+        // 4. Le crabe reprend son attaque : bulle + bombes
         if (bossFight != null)
             bossFight.OnPlayerShot();
 
-        // 4. Delai pour eviter le spam
+        // 5. On eteint le highlight tout de suite
+        if (highlight != null)
+            highlight.SetHighlight(false);
+
+        Debug.Log("[CannonPrompt] Tir de " + name + " | degats = " + damage);
+
         Invoke(nameof(ResetShoot), shootCooldown);
     }
 
