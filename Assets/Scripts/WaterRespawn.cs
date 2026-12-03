@@ -3,18 +3,19 @@ using UnityEngine;
 public class WaterRespawn : MonoBehaviour
 {
     [Header("Eau")]
-    [SerializeField] private LayerMask waterMask;        // le layer de l'eau
+    [SerializeField] private LayerMask waterMask;
     [SerializeField] private float waterCheckDepth = 0.5f;
-    [SerializeField] private Transform waterLevel;       // optionnel : un objet au niveau de l'eau
 
     [Header("Respawn")]
-    [SerializeField] private float searchRadius = 30f;   // rayon de recherche du terrain
-    [SerializeField] private LayerMask groundMask;       // le layer du terrain
-    [SerializeField] private float heightOffset = 1f;    // hauteur au-dessus du sol
+    [SerializeField] private float searchRadius = 60f;
+    [SerializeField] private LayerMask groundMask;
+    [SerializeField] private float minGroundHeight = 4f;      // ignore la plage et le fond marin
+    [SerializeField] private float inlandOffset = 4f;         // recule vers l'interieur des terres
+    [SerializeField] private float heightOffset = 1f;
     [SerializeField] private AudioClip splashSound;
 
     [Header("Securite")]
-    [SerializeField] private Transform fallbackPoint;    // utilise si rien n'est trouve
+    [SerializeField] private Transform fallbackPoint;
     [SerializeField] private float cooldown = 1f;
 
     private GameObject player;
@@ -31,6 +32,13 @@ public class WaterRespawn : MonoBehaviour
         {
             controller = player.GetComponentInChildren<CharacterController>(true);
             rb = player.GetComponentInChildren<Rigidbody>(true);
+
+            if (controller == null)
+                Debug.LogWarning("[WaterRespawn] CharacterController introuvable : le saut peut casser apres un respawn.");
+        }
+        else
+        {
+            Debug.LogWarning("[WaterRespawn] Aucun objet avec le tag Player.");
         }
     }
 
@@ -39,16 +47,12 @@ public class WaterRespawn : MonoBehaviour
         if (player == null || searching) return;
         if (Time.time - lastRespawnTime < cooldown) return;
 
-        // On part de la position du joueur
         Vector3 origin = player.transform.position;
 
-        // Y a-t-il de l'eau sous ses pieds ?
         bool inWater = Physics.Raycast(origin + Vector3.up * 2f, Vector3.down,
                                        out RaycastHit waterHit, 6f, waterMask);
 
         if (!inWater) return;
-
-        // On est bien immerge ?
         if (waterHit.point.y > origin.y - waterCheckDepth) return;
 
         searching = true;
@@ -59,16 +63,14 @@ public class WaterRespawn : MonoBehaviour
     {
         Vector3 target;
 
-        // On cherche le terrain le plus proche, en spirale autour du joueur
         if (FindNearestGround(from, out target))
         {
-            // On ne respawn PAS pile au bord : on recule un peu vers l'interieur
             Debug.Log("[WaterRespawn] Terrain trouve a " + target);
         }
         else if (fallbackPoint != null)
         {
             target = fallbackPoint.position;
-            Debug.LogWarning("[WaterRespawn] Aucun terrain trouve, point de secours utilise.");
+            Debug.LogWarning("[WaterRespawn] Aucun terrain valide, point de secours utilise.");
         }
         else
         {
@@ -76,12 +78,11 @@ public class WaterRespawn : MonoBehaviour
             Debug.LogWarning("[WaterRespawn] Aucun terrain et aucun point de secours.");
         }
 
-        // On decale legerement vers le haut
         target += Vector3.up * heightOffset;
 
-        // 1. On gele le joueur le temps du deplacement
-        bool ctrlWasOn = controller != null && controller.enabled;
-        if (controller != null) controller.enabled = false;
+        // 1. On coupe le controller (obligatoire pour teleporter proprement)
+        if (controller != null)
+            controller.enabled = false;
 
         if (rb != null && !rb.isKinematic)
         {
@@ -96,8 +97,8 @@ public class WaterRespawn : MonoBehaviour
 
         yield return null;
 
-        // 3. On rend la main
-        if (controller != null && ctrlWasOn)
+        // 3. Reactivation du controller
+        if (controller != null)
             controller.enabled = true;
 
         if (splashSound != null)
@@ -109,20 +110,22 @@ public class WaterRespawn : MonoBehaviour
         Debug.Log("[WaterRespawn] Joueur respawn sur le terrain le plus proche.");
     }
 
-    // Cherche le point de terrain le plus proche en testant plusieurs directions
     private bool FindNearestGround(Vector3 from, out Vector3 result)
     {
         result = from;
 
-        // 1. On essaie d'abord s'il y a du terrain juste sous lui
+        // 1. Terrain juste sous lui ?
         if (Physics.Raycast(from + Vector3.up * 5f, Vector3.down, out RaycastHit direct,
                             15f, groundMask))
         {
-            result = direct.point;
-            return true;
+            if (direct.point.y >= minGroundHeight)
+            {
+                result = PushInland(direct.point, from);
+                return true;
+            }
         }
 
-        // 2. Sinon, on teste des directions en cercle, du plus proche au plus loin
+        // 2. Sinon on tourne en cercle, du plus proche au plus loin
         int steps = 16;
 
         for (float radius = 2f; radius <= searchRadius; radius += 2f)
@@ -131,19 +134,33 @@ public class WaterRespawn : MonoBehaviour
             {
                 float angle = (360f / steps) * i * Mathf.Deg2Rad;
                 Vector3 dir = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * radius;
-
                 Vector3 probe = from + dir;
 
                 if (Physics.Raycast(probe + Vector3.up * 5f, Vector3.down, out RaycastHit hit,
                                     15f, groundMask))
                 {
-                    result = hit.point;
+                    if (hit.point.y < minGroundHeight) continue;
+
+                    result = PushInland(hit.point, from);
                     return true;
                 }
             }
         }
 
         return false;
+    }
+
+    // Recule le point de respawn vers l'interieur des terres,
+    // pour ne pas reapparaitre au bord de l'eau
+    private Vector3 PushInland(Vector3 point, Vector3 from)
+    {
+        Vector3 away = point - from;
+        away.y = 0f;
+
+        if (away.sqrMagnitude < 0.001f)
+            return point;
+
+        return point + away.normalized * inlandOffset;
     }
 
     void OnDrawGizmosSelected()
