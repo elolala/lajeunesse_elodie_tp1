@@ -12,13 +12,28 @@ EditorBuildSettings:
     path: Assets/Scenes/ile.unity
     guid: 926c70bfec9aef842aee80014c19d623
   - enabled: 1
+    path: Assets/Scenes/Reussite.unity
+    guid: ad29a1e4e54e803459de229e495a8e7c
+  - enabled: 1
+    path: Assets/Scenes/Echec.unity
+    guid: fba8e71150c2fb148965e01396a872af
+  - enabled: 1
     path: Assets/Scenes/labyrinthe.unity
     guid: f7d5dac61ed53ce48aed7e45bab436b5
+  - enabled: 1
+    path: Assets/Scenes/Reussite2.unity
+    guid: 6ba807e5e12a4d64ba23a0928ae295b9
   - enabled: 1
     path: Assets/Scenes/Echec2.unity
     guid: 44c57e740f59f074ca2eb483437268a0
   - enabled: 1
     path: Assets/Scenes/Boss.unity
     guid: 930591ecd882ee540bae319ec9052eb7
+  - enabled: 1
+    path: Assets/Scenes/Reussite3.unity
+    guid: 8964e1c75d68a924ab6bee4e7f2c2063
+  - enabled: 1
+    path: Assets/Scenes/Echec3.unity
+    guid: 83df90a0430a63d4e9903d984c4a8358
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

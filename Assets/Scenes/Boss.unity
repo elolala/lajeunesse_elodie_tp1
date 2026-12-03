@@ -4225,12 +4225,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CutsceneEnd
   director: {fileID: 354378349}
-  nextSceneName: Reussite
+  nextSceneName: Reussite3
   hideOnEnd: []
   showOnEnd: []
   timelineObject: {fileID: 0}
-  playerToShow: {fileID: 0}
-  bossFight: {fileID: 0}
+  playerToShow: {fileID: 97789909}
+  bossFight: {fileID: 515409712}
 --- !u!1001 &360495296
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9852,7 +9852,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLives
   maxLives: 3
-  deathScene: Echec
+  deathScene: Echec3
 --- !u!1001 &728132459
 PrefabInstance:
   m_ObjectHideFlags: 0

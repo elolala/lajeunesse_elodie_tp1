@@ -340,107 +340,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &296282134
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 4998840247820770857, guid: cdb84805a3e25344b809eb6ab4ae99be, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 2.793195
-      objectReference: {fileID: 0}
-    - target: {fileID: 4998840247820770857, guid: cdb84805a3e25344b809eb6ab4ae99be, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 2.793195
-      objectReference: {fileID: 0}
-    - target: {fileID: 4998840247820770857, guid: cdb84805a3e25344b809eb6ab4ae99be, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 2.793195
-      objectReference: {fileID: 0}
-    - target: {fileID: 4998840247820770857, guid: cdb84805a3e25344b809eb6ab4ae99be, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -147.82
-      objectReference: {fileID: 0}
-    - target: {fileID: 4998840247820770857, guid: cdb84805a3e25344b809eb6ab4ae99be, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 1.63
-      objectReference: {fileID: 0}
-    - target: {fileID: 4998840247820770857, guid: cdb84805a3e25344b809eb6ab4ae99be, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 163.388
-      objectReference: {fileID: 0}
-    - target: {fileID: 4998840247820770857, guid: cdb84805a3e25344b809eb6ab4ae99be, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.5235627
-      objectReference: {fileID: 0}
-    - target: {fileID: 4998840247820770857, guid: cdb84805a3e25344b809eb6ab4ae99be, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0.022758773
-      objectReference: {fileID: 0}
-    - target: {fileID: 4998840247820770857, guid: cdb84805a3e25344b809eb6ab4ae99be, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.85156673
-      objectReference: {fileID: 0}
-    - target: {fileID: 4998840247820770857, guid: cdb84805a3e25344b809eb6ab4ae99be, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0.014081837
-      objectReference: {fileID: 0}
-    - target: {fileID: 4998840247820770857, guid: cdb84805a3e25344b809eb6ab4ae99be, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: -0.009
-      objectReference: {fileID: 0}
-    - target: {fileID: 4998840247820770857, guid: cdb84805a3e25344b809eb6ab4ae99be, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -116.831
-      objectReference: {fileID: 0}
-    - target: {fileID: 4998840247820770857, guid: cdb84805a3e25344b809eb6ab4ae99be, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: -3.067
-      objectReference: {fileID: 0}
-    - target: {fileID: 4998840247821255177, guid: cdb84805a3e25344b809eb6ab4ae99be, type: 3}
-      propertyPath: m_Name
-      value: Cute_Crab_A_Red
-      objectReference: {fileID: 0}
-    - target: {fileID: 4998840247826468625, guid: cdb84805a3e25344b809eb6ab4ae99be, type: 3}
-      propertyPath: m_Mesh
-      value: 
-      objectReference: {fileID: 4300000, guid: e71c52f6004faa04086eaeae3f88130c, type: 3}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 4998840247821255177, guid: cdb84805a3e25344b809eb6ab4ae99be, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 296282137}
-  m_SourcePrefab: {fileID: 100100000, guid: cdb84805a3e25344b809eb6ab4ae99be, type: 3}
---- !u!1 &296282135 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4998840247821255177, guid: cdb84805a3e25344b809eb6ab4ae99be, type: 3}
-  m_PrefabInstance: {fileID: 296282134}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &296282136 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 4998840247830622673, guid: cdb84805a3e25344b809eb6ab4ae99be, type: 3}
-  m_PrefabInstance: {fileID: 296282134}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &296282137
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 296282135}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e62f8e6377ed48a429727590c23de18c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CrabDeath
-  animator: {fileID: 296282136}
-  deadParam: IsDead
-  deadOnStart: 1
 --- !u!1 &296319170
 GameObject:
   m_ObjectHideFlags: 0
@@ -2478,6 +2377,107 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1629853616
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 456671628030657939, guid: d358068ced7f8f941a30f8a6fc0214ea, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2.793195
+      objectReference: {fileID: 0}
+    - target: {fileID: 456671628030657939, guid: d358068ced7f8f941a30f8a6fc0214ea, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2.793195
+      objectReference: {fileID: 0}
+    - target: {fileID: 456671628030657939, guid: d358068ced7f8f941a30f8a6fc0214ea, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2.793195
+      objectReference: {fileID: 0}
+    - target: {fileID: 456671628030657939, guid: d358068ced7f8f941a30f8a6fc0214ea, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -147.82
+      objectReference: {fileID: 0}
+    - target: {fileID: 456671628030657939, guid: d358068ced7f8f941a30f8a6fc0214ea, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.63
+      objectReference: {fileID: 0}
+    - target: {fileID: 456671628030657939, guid: d358068ced7f8f941a30f8a6fc0214ea, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 163.388
+      objectReference: {fileID: 0}
+    - target: {fileID: 456671628030657939, guid: d358068ced7f8f941a30f8a6fc0214ea, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.5235627
+      objectReference: {fileID: 0}
+    - target: {fileID: 456671628030657939, guid: d358068ced7f8f941a30f8a6fc0214ea, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.022758773
+      objectReference: {fileID: 0}
+    - target: {fileID: 456671628030657939, guid: d358068ced7f8f941a30f8a6fc0214ea, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.85156673
+      objectReference: {fileID: 0}
+    - target: {fileID: 456671628030657939, guid: d358068ced7f8f941a30f8a6fc0214ea, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.014081837
+      objectReference: {fileID: 0}
+    - target: {fileID: 456671628030657939, guid: d358068ced7f8f941a30f8a6fc0214ea, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -0.009
+      objectReference: {fileID: 0}
+    - target: {fileID: 456671628030657939, guid: d358068ced7f8f941a30f8a6fc0214ea, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -116.831
+      objectReference: {fileID: 0}
+    - target: {fileID: 456671628030657939, guid: d358068ced7f8f941a30f8a6fc0214ea, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -3.067
+      objectReference: {fileID: 0}
+    - target: {fileID: 456671628030630323, guid: d358068ced7f8f941a30f8a6fc0214ea, type: 3}
+      propertyPath: m_Name
+      value: Cute_Crab_A_Green
+      objectReference: {fileID: 0}
+    - target: {fileID: 456671628019061931, guid: d358068ced7f8f941a30f8a6fc0214ea, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 3f93d734e137d39409a125ccd8e48742, type: 3}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 456671628030630323, guid: d358068ced7f8f941a30f8a6fc0214ea, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1629853619}
+  m_SourcePrefab: {fileID: 100100000, guid: d358068ced7f8f941a30f8a6fc0214ea, type: 3}
+--- !u!1 &1629853617 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 456671628030630323, guid: d358068ced7f8f941a30f8a6fc0214ea, type: 3}
+  m_PrefabInstance: {fileID: 1629853616}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &1629853618 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 456671628023212651, guid: d358068ced7f8f941a30f8a6fc0214ea, type: 3}
+  m_PrefabInstance: {fileID: 1629853616}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1629853619
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1629853617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e62f8e6377ed48a429727590c23de18c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CrabDeath
+  animator: {fileID: 1629853618}
+  deadParam: IsDead
+  deadOnStart: 1
 --- !u!1 &1650833691
 GameObject:
   m_ObjectHideFlags: 0
@@ -3366,7 +3366,7 @@ SceneRoots:
   - {fileID: 1704582722}
   - {fileID: 858224744}
   - {fileID: 1389127035}
-  - {fileID: 296282134}
+  - {fileID: 1629853616}
   - {fileID: 1908633503}
   - {fileID: 1914400875}
   - {fileID: 306230696}
