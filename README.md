@@ -24,4 +24,5 @@ Outils : Unity · Starter Assets · CES
 
 Remerciements : Collège Montmorency
 
+Lien itch.io: https://elolaj.itch.io/pearl-cove
 Interactivité ludique | 2026 Techniques d'intégration multimédias @ Collège Montmorency
