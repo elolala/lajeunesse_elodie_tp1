@@ -8,6 +8,7 @@ public class MainMenu : MonoBehaviour
     [Header("Boutons")]
     [SerializeField] private Button startButton;
     [SerializeField] private Button storyButton;
+    [SerializeField] private Button creditsButton;
 
     [Header("Panneaux")]
     [SerializeField] private GameObject storyPanel;
@@ -24,14 +25,14 @@ public class MainMenu : MonoBehaviour
     [Header("Souris")]
     [SerializeField] private bool lockCursorOnStart = true;
 
-    [Header("Scène")]
+    [Header("Scenes")]
     [SerializeField] private string gameSceneName = "ile";
+    [SerializeField] private string creditsSceneName = "Credits";
 
     private bool busy;
 
     void Start()
     {
-        // Dans le menu, le curseur doit rester visible et cliquable.
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
@@ -47,6 +48,7 @@ public class MainMenu : MonoBehaviour
 
         if (startButton != null) startButton.onClick.AddListener(StartGame);
         if (storyButton != null) storyButton.onClick.AddListener(OpenStory);
+        if (creditsButton != null) creditsButton.onClick.AddListener(GoToCredits);
     }
 
     public void OpenStory()
@@ -68,9 +70,24 @@ public class MainMenu : MonoBehaviour
         StartCoroutine(StartGameRoutine());
     }
 
+    // Bouton Credits : AUCUN fondu, chargement direct
+    public void GoToCredits()
+    {
+        if (busy) return;
+        busy = true;
+
+        if (string.IsNullOrEmpty(creditsSceneName))
+        {
+            Debug.LogWarning("[MainMenu] Credits Scene Name est vide.");
+            busy = false;
+            return;
+        }
+
+        SceneManager.LoadScene(creditsSceneName);
+    }
+
     private IEnumerator StartGameRoutine()
     {
-        // Verrouille la souris pour le jeu.
         if (lockCursorOnStart)
         {
             Cursor.lockState = CursorLockMode.Locked;
